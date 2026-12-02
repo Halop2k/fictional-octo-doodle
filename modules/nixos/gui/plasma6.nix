@@ -3,7 +3,13 @@
   services = {
     displayManager.sddm.enable = true;
     desktopManager.plasma6.enable = true;
+    dbus.implementation = "dbus";
     flatpak.enable = true; #temporary for discord
+  };
+  
+  systemd = {
+    packages = with pkgs; [ lact ];
+    services.lactd.wantedBy = ["multi-user.target"];
   };
 
   environment.systemPackages = with pkgs; [
@@ -15,10 +21,8 @@
     discord
     element-desktop
     steam
-    rofi
     kitty
     nix-output-monitor
-    gamescope
     protonup-ng
     vlc
     qbittorrent-enhanced
@@ -28,8 +32,4 @@
     quakespasm
     #vcv-rack
   ];
-
-  systemd.packages = with pkgs; [ lact ];
-  systemd.services.lactd.wantedBy = ["multi-user.target"];
-  services.dbus.implementation = "dbus";
 }
