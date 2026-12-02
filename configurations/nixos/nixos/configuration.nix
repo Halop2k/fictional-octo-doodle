@@ -23,6 +23,11 @@
     #extraPackages32 = [ pkgs.driversi686Linux.amdvlk ];
   };
 
+  hardware.opengl = {
+    enable = true;
+    driSupport32Bit = true;
+  };
+
   hardware.spacenavd.enable = true;
   hardware.steam-hardware.enable = true;
 
